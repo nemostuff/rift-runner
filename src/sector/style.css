@@ -1,0 +1,274 @@
+﻿@font-face {
+  font-family: Barlow;
+  src: url('/assets/fonts/BarlowCondensed-Bold.ttf') format('truetype');
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #141b20;
+  color: #e6e6da;
+  font:
+    16px/1.45 system-ui,
+    Arial,
+    sans-serif;
+}
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+}
+button,
+select,
+input {
+  font: inherit;
+}
+button {
+  border: 1px solid #768187;
+  background: #252e34;
+  color: #e5e7df;
+  text-align: left;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+button:hover,
+button:focus-visible {
+  border-color: #ecb36d;
+  background: #394349;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #efb46d;
+  outline-offset: 3px;
+}
+button.primary {
+  background: #e3dfcf;
+  color: #1b2429;
+  border-left: 6px solid #dc943e;
+  font-weight: 750;
+}
+button.primary:hover {
+  background: #fff3d7;
+}
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  background: linear-gradient(
+    90deg,
+    #121a20f7 1%,
+    #141d23ec 23%,
+    #17202797 42%,
+    transparent 66%
+  );
+  padding: clamp(30px, 5.5vw, 108px);
+  overflow: auto;
+}
+#overlay:empty {
+  display: none;
+}
+#overlay.modal {
+  background: #10171cba;
+  place-items: center;
+}
+.panel {
+  max-width: 500px;
+}
+.modal .panel {
+  background: #20292f;
+  border-top: 3px solid #c48b4c;
+  padding: clamp(22px, 3vw, 42px);
+  width: min(460px, 94vw);
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #e2ac64;
+  font: 600 16px/1.2 system-ui;
+}
+.panel h1,
+.panel h2 {
+  font-family: Barlow, 'Arial Narrow', sans-serif;
+  line-height: 0.9;
+  margin: 0.17em 0 0.2em;
+}
+.panel h1 {
+  font-size: clamp(62px, 6.2vw, 110px);
+  letter-spacing: -0.025em;
+}
+.panel h2 {
+  font-size: clamp(42px, 4.8vw, 74px);
+}
+.panel p {
+  max-width: 38ch;
+  color: #ccd1cf;
+}
+.actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  max-width: 260px;
+}
+.actions button {
+  min-height: 44px;
+}
+.panel dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 18px;
+}
+.panel dd {
+  margin: 0;
+  color: #c0c8ca;
+}
+.panel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+}
+.panel select {
+  background: #303a41;
+  color: #fff;
+  padding: 4px;
+}
+.panel small {
+  color: #b7c0c3;
+}
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.top,
+.bottom {
+  position: absolute;
+  left: 3vw;
+  right: 3vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.top {
+  top: 3vh;
+}
+.bottom {
+  bottom: 3vh;
+  align-items: center;
+}
+.top > div,
+.bottom > *,
+#hint {
+  background: #192127ed;
+  border-top: 2px solid #9a9f96;
+  padding: 8px 16px;
+}
+.top small {
+  display: block;
+  color: #c2cbd0;
+  font-size: 12px;
+}
+.top b,
+.health strong {
+  font: 26px Barlow;
+}
+.health {
+  min-width: 135px;
+}
+.health small,
+.health strong {
+  display: inline !important;
+}
+.health strong {
+  float: right;
+}
+.health meter {
+  display: block;
+  width: 100%;
+  height: 13px;
+  accent-color: #53bfad;
+  clear: both;
+}
+.wave {
+  text-align: center;
+}
+.score {
+  text-align: right;
+  min-width: 100px;
+}
+.bottom button {
+  pointer-events: auto;
+}
+.bottom span {
+  font: 17px Barlow;
+  word-spacing: 3px;
+}
+#hint,
+#banner {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+#hint {
+  bottom: 9%;
+  font-size: 14px;
+}
+#hint:empty,
+#banner:empty {
+  display: none;
+}
+#banner {
+  top: 34%;
+  font: clamp(32px, 5vw, 66px) Barlow;
+  text-shadow: 0 2px 12px #111;
+}
+#debug {
+  position: absolute;
+  left: 3vw;
+  top: 110px;
+  background: #151a1ff0;
+  padding: 12px;
+  font-size: 12px;
+  color: #e3d4b8;
+  pointer-events: none;
+}
+body.combat canvas {
+  cursor: crosshair;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-height: 660px) {
+  .actions {
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .actions button {
+    padding: 6px 15px;
+    min-height: 36px;
+  }
+  .panel h1 {
+    font-size: 64px;
+  }
+}
+@media (max-width: 800px) {
+  .panel {
+    max-width: 360px;
+  }
+  .top,
+  .bottom {
+    left: 12px;
+    right: 12px;
+  }
+  #hint {
+    width: 80%;
+  }
+}

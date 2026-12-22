@@ -1,0 +1,33 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#181e23" />
+    <title>Rift Runner — Sector 07</title>
+  </head>
+  <body>
+    <canvas
+      id="world"
+      aria-label="Sector 07 orbital maintenance hangar"
+    ></canvas>
+    <main id="overlay"></main>
+    <section id="hud" hidden>
+      <div class="top">
+        <div class="health">
+          <small>R-07</small> <strong id="hp"></strong
+          ><meter id="meter" min="0" max="100" value="100"></meter>
+        </div>
+        <div class="wave"><b id="wave"></b><small id="left"></small></div>
+        <div class="score"><small>Score</small><b id="score"></b></div>
+      </div>
+      <div class="bottom">
+        <span id="skills"></span><button id="pause">Esc · Pause</button>
+      </div>
+      <p id="hint"></p>
+      <strong id="banner"></strong>
+    </section>
+    <pre id="debug" hidden></pre>
+    <script type="module" src="./src/sector/main.js"></script>
+  </body>
+</html>
