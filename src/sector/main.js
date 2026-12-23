@@ -112,35 +112,34 @@ addEventListener('keydown', (e) => {
         return;
     }
 
-    if (e.code === 'F3') {
+    if (['F3', 'F4', 'F7'].includes(e.code)) {
         e.preventDefault();
-        debug = !debug;
+
+        if (e.repeat) {
+            return;
+        }
+
+        debug = e.code === 'F3' ? !debug : true;
         document.querySelector('#debug').hidden = !debug;
+        lastDebug = -Infinity;
+
+        if (e.code === 'F4') {
+            view.shader = !view.shader;
+        } else if (e.code === 'F7') {
+            view.regenerate();
+        }
 
         return;
     }
 
-    if (debug && !e.repeat) {
-        if (e.code === 'F4') {
-            e.preventDefault();
-            view.shader = !view.shader;
+    if (debug && e.code === 'F6') {
+        e.preventDefault();
 
-            return;
-        }
-
-        if (e.code === 'F6') {
-            e.preventDefault();
+        if (!e.repeat) {
             view.sun.visible = !view.sun.visible;
-
-            return;
         }
 
-        if (e.code === 'F7' && sim.state === 'MENU') {
-            e.preventDefault();
-            view.regenerate();
-
-            return;
-        }
+        return;
     }
 
     if (ui.screen !== 'game') {
@@ -294,7 +293,7 @@ function frame(now) {
             `Particles ${view.sparks.count}/640  ·  seed ${view.seed}`,
             `Canister velocity ${velocity}`,
             enemyStatus,
-            'F4 shader · F6 key light · F7 seed (menu)',
+            `F4 energy shader: ${view.shader ? 'ON' : 'OFF'} · F6 key light · F7 new seed`,
         ].join('\n');
     }
 }

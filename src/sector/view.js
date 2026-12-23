@@ -234,12 +234,12 @@ export class View {
         this.time += step;
         this.hero.pose(p, s.state === 'DEFEAT' ? dt : step, menu);
         this.pulseAge += step;
-        this.pulse.visible = this.shader && this.pulseAge < 0.35;
-        this.pulse.scale.setScalar(B.pulseRadius * Math.min(1, this.pulseAge / 0.28));
+        this.pulse.visible = this.shader && this.pulseAge < 0.8;
+        this.pulse.scale.setScalar(B.pulseRadius * Math.min(1, this.pulseAge / 0.55));
         let u = this.pulse.material.uniforms;
         u.uTime.value = this.time;
-        u.uProgress.value = Math.min(0.99, this.pulseAge / 0.35);
-        u.uOpacity.value = Math.min(1, (0.35 - this.pulseAge) / 0.07);
+        u.uProgress.value = Math.min(0.99, this.pulseAge / 0.8);
+        u.uOpacity.value = Math.min(1, (0.8 - this.pulseAge) / 0.25);
         this.sparks.update(step);
 
         if (p.dash > 0 && step && Math.random() < step * 40) {

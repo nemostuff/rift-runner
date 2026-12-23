@@ -1,5 +1,13 @@
 ﻿# Rift Runner — Sector 07
 
+Kelompok KECAP MANIS
+
+| Nama           | NRP        | 
+| ---            | ---        |
+| Ahsin Khuluqil Karim | 5025241063 | 
+| Azil Alriansyah Hidayat | 5025241070 | 
+| Muhamad Aziz Romdhoni | 5025241071 |
+
 Rift Runner adalah game arena shooter 3D single-player berbasis browser yang berjalan di atas WebGL 2 dan Three.js. Pemain mengendalikan unit R-07 yang terjebak di hanggar orbital dengan sistem keamanan rusak. Tujuan utamanya adalah menghancurkan 24 drone musuh dalam tiga gelombang untuk membuka pintu evakuasi.
 
 Game dirancang untuk dimainkan di browser desktop menggunakan keyboard dan mouse. Seluruh model, font, audio, dan library disajikan secara lokal sehingga build produksi dapat dimainkan tanpa koneksi internet.
@@ -8,7 +16,7 @@ Game dirancang untuk dimainkan di browser desktop menggunakan keyboard dan mouse
 
 - **Pertarungan tiga gelombang** berisi 5, 8, dan 11 drone, dengan dua jeda antar-gelombang yang masing-masing berdurasi tiga detik dan memulihkan hingga 20 HP.
 - **Dua tipe musuh**: Scout yang mengejar dan memberi isyarat sebelum kontak, serta Sentinel yang menjaga jarak dan memberi isyarat sebelum menembak.
-- **Mekanik bertahan hidup**: dash dengan kekebalan 0,22 detik, pulse berjangkauan 4,7 meter yang memusnahkan proyektil lawan, dan peti yang bisa dijadikan perlindungan.
+- **Mekanik bertahan hidup**: dash dengan kekebalan 0,22 detik, pulse berjangkauan 4,7 meter dengan cincin energi selama 0,8 detik yang memusnahkan proyektil lawan, dan peti yang bisa dijadikan perlindungan.
 - **Skor maksimum 3.000 poin** dari 24 musuh dengan nilai berbeda per tipe.
 - **Hanggar prosedural**: panel geometri, cat lantai, papan sektor, goresan, dan variasi warna dibangkitkan dengan seed tetap.
 - **Efek grafis**: shader energi untuk pulse dan telegraph, sistem partikel hingga 640 partikel, pencahayaan berbayang, serta animasi karakter.
@@ -29,7 +37,7 @@ Game dirancang untuk dimainkan di browser desktop menggunakan keyboard dan mouse
 | `Esc` | Menjeda permainan |
 | `F3` | Menampilkan statistik renderer dan simulasi |
 
-Saat panel debug terbuka, `F4` mengganti shader energi, `F6` mengganti lampu utama, dan `F7` di menu mengganti seed detail hanggar.
+`F3` menampilkan atau menyembunyikan panel debug. `F4` mengganti shader energi dan `F7` mengganti seed detail hanggar kapan saja, baik saat bermain maupun di menu; keduanya juga membuka panel debug. Saat panel debug terbuka, `F6` mengganti lampu utama.
 
 ## Cara menjalankan
 
